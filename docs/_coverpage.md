@@ -4,7 +4,7 @@
 # Data Awareness
 
 
-![logo](_media/eye_small.svg")
+![logo](_media/eye_small.png)
 
 
 

@@ -23,18 +23,18 @@ In addition to that, a second parser was developped in order to extract and stan
 The question is: can we trust our data at this point? Indeed, the parser does not always perform 100% accurately, and some incoherences of the dataset are present as we can see here:
 
 
-![image](/assets/images_health/banana.png)
+![image](assets/images_health/banana.png)
 <!-- <p align="center">
-  <img src="/assets/images_health/banana.png" alt="drawing" width="300"/>
+  <img src="assets/images_health/banana.png" alt="drawing" width="300"/>
 </p> -->
 
 Most of the bananas items were sold by amount of 40 LB (~ 18kg). A possible hypothesis would be that the Dunnhumby supermarkets do some reselling to smaller markets.
 Nevertheless, we persisted, and analyzed the average nutrition profile of what was sold in the dunnhumby dataset by computing the mean of each nutriments weighted by the total bought mass across all transactions and articles. The result looks as follows, displayed alongst with the otimal food intakes as adviced by the [National Health Service of UK](https://www.nhs.uk/) as a reference and calibrating on the energy intake.
 <!-- <p align="center">
-  <img src="/assets/images_health/soup.png" alt="drawing" width="300"/>
+  <img src="assets/images_health/soup.png" alt="drawing" width="300"/>
 </p> -->
 
-![image](/assets/images_health/soup.png)
+![image](assets/images_health/soup.png)
 
 As we can see, the data looks coherent: for a same intake of energy, the "average soup" does not fall apart of the optimal values.
 ## A mass of food
@@ -58,18 +58,18 @@ Concerning energy, basic items as potatoes, sugars and margarine are responsible
 ## What people eat
 Taking advantage of the rest of the datas, we analyzed the nutritional values by separating classes of customers according to various features. One noticeable trend is represented by the fat consumption which tends to  decrease with the income. To compute theses datas, the households were distributed in 2 classes, low and high income by separating the housholds according to their median. An indicative p-value of t-test is displayed with the graph: however for the test to be statistically significant, the data should be tested for equal variance, normality and random sampling.
 
-![image](/assets/images_health/cholesterol_pvalue.png)
-![image](/assets/images_health/fatty_acids_total_monounsaturated_pvalue.png)
-![image](/assets/images_health/fatty_acids_total_polyunsaturated_pvalue.png)
-![image](/assets/images_health/total_lipid_pvalue.png)
-![image](/assets/images_health/cholesterol_pvalue.png)
+![image](assets/images_health/cholesterol_pvalue.png)
+![image](assets/images_health/fatty_acids_total_monounsaturated_pvalue.png)
+![image](assets/images_health/fatty_acids_total_polyunsaturated_pvalue.png)
+![image](assets/images_health/total_lipid_pvalue.png)
+![image](assets/images_health/cholesterol_pvalue.png)
 
 This goes along with the lowering of energy costs through technological innovation as described in the ["Fat and Sugar: An Economic Analysis"(Drewnowski A.) 2003](https://www.ncbi.nlm.nih.gov/pubmed/12612164) and confirms that our parser system performs well overall: all the fat-related nutriments seem to change significantly between the 2 classes.
 
 ## Average nutrient consumption
 A mandatory step consists in defining which type of nutriments are consumed together: this was achieved by computing the correlation matrix of the average nutrients consumption per household between all nutrients (first matrix). However, food items present a natural correlation across nutrients, as different types of fats are usually present together in a given product. In order to counteract this trend, we subtracted the second matrix to the first one in order to identify correlations which are not explained by the natural presence in items, but because people tend to consume them together.
 
-<img src="/assets/images_health/consumption_nutriments_correlation.png" alt="drawing" width="1500"/>
+<img src="assets/images_health/consumption_nutriments_correlation.png" alt="drawing" width="1500"/>
 
 First, we observe that nutrients which are correlated across food items are correlated in average people consumption as well: this goes along with the fact that people can't "separate" the nutrient once an item is bought. Amongst these natural correlations, note the ones between all type of fat.
 
@@ -129,17 +129,17 @@ Now households can be compared amongst these groups instead of a huge list of it
 >## Kmeans
 **Technical:** We chose the optimal number of cluster by calculating the silhouette coefficient for each possible cluster number and taking the highest one. The groups obtained by kmeans clustering appear to be well separated if we plot them with the 3 groups that explain most of the variance.
 
-<!-- <img src="/assets/images_hh_groups/kmeans_nb_of_clusters.png" alt="Optimal_number_k_" style="zoom:50%;float: left; margin-right: 10px;" /> -->
+<!-- <img src="assets/images_hh_groups/kmeans_nb_of_clusters.png" alt="Optimal_number_k_" style="zoom:50%;float: left; margin-right: 10px;" /> -->
 
 
-<!-- <img src="/assets/images_hh_groups/3d_scatter_plot_of_groups.png" alt="Optimal_number_k_" width="700" class="center"> -->
+<!-- <img src="assets/images_hh_groups/3d_scatter_plot_of_groups.png" alt="Optimal_number_k_" width="700" class="center"> -->
 
 
 
 
 
 <!--<p align="center">
-  <img src="/assets/images_hh_groups/scatter_matrix_kmeans_labels.png" alt="draw" width="600">
+  <img src="assets/images_hh_groups/scatter_matrix_kmeans_labels.png" alt="draw" width="600">
 </p>-->
 
 <iframe width="80%" height="450" src="_media/kmeans_clusters.html" /></iframe>
@@ -215,38 +215,37 @@ isolated pairs orbitating in the atmosphere. Let's look at different features fr
 ### Item Similarity
 While the central cluster contains mainly food items, very interesting smaller groups are seen in the surroundings.
 * **Sea food Group**
-![image]("assets/images_graph/seafood_groups.png")
- <img src="/assets/images_health/seafood_groups.png" alt="sea food group" width="400px"/>
+ <img src="assets/images_health/seafood_groups.png" alt="sea food group" width="400px"/>
 <!-- what's wrong with this???-->
 
 * **Cleaning Products Group**
- <img src="/assets/images_health/cleaning_groups.png" alt="cleaning group" width="400px"/>
+ <img src="assets/images_health/cleaning_groups.PNG" alt="cleaning group" width="400px"/>
 
 
 * **Gasoline Group**
- <img src="/assets/images_health/gasoline_group.png" alt="gasoline group" width="400px"/>
+ <img src="assets/images_health/gasoline_group.png" alt="gasoline group" width="400px"/>
 
 But there's many many more groups. Can you find some more?
 ### Recipe Discovery
 Sometimes unrelated products are observed, but after googling, we realize these correspond to recipes:
 * **Sweet Potato Dinner Rolls**
- <img src="/assets/images_health/sweet_potato_v2.png" alt="Sweet_potatoes" width="400px"/>
+ <img src="assets/images_health/sweet_potato_v2.png" alt="Sweet_potatoes" width="400px"/>
 
 * **Mushroom Gravy**
- <img src="/assets/images_health/mushroom_gravy_combo.png" alt="Mushroom_Gravy" height="400px"/>
+ <img src="assets/images_health/mushroom_gravy_combo.png" alt="Mushroom_Gravy" height="400px"/>
 
 * **Pina Colada**
-<img src="/assets/images_health/pina_colada.png" alt="Pina_Colada" width="400px"/>
+<img src="assets/images_health/pina_colada.png" alt="Pina_Colada" width="400px"/>
 
 ## Item Importance
 We can rank items based on how connected they are. The following figure shows the degree distribution of the graph:
-<img src="/assets/images_health/degree_distribution1.png" alt="deg distribution" width="400"/>
+<img src="assets/images_health/degree_distribution1.png" alt="deg distribution" width="400"/>
 
 We see that while most items have only one neighbor, there is a group of items with 20-40 neighbors.
 
 The following figure shows what these most connected components are on the top plot,
 and these are compared with the most popular items on the bottom plot:
-<img src="/assets/images_health/degree_freq_distribution.png" alt="top degree" width="400"/>
+<img src="assets/images_health/degree_freq_distribution.png" alt="top degree" width="400"/>
 
 We see that the most of the connected items are not very healthy items such as snacks and canned foods.
 It is interesting to see that the most popular items, such as milk or bananas are not the most connected items in the graph.
